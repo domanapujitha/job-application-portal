@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Job Application Portal</title>
+
+<style>
+body{
+font-family:Arial;
+margin:40px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+box-sizing:border-box;
+}
+
+button{
+padding:10px 20px;
+cursor:pointer;
+}
+
+#message{
+margin-top:20px;
+font-weight:bold;
+color:green;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Software Developer</h1>
+
+<h3>Demo Technologies Pvt Ltd</h3>
+
+<p>Location: Hyderabad</p>
+<p>Experience: 0-2 Years</p>
+
+<form id="jobForm">
+
+<input type="text" id="fullName" placeholder="Full Name" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="text" id="phoneNumber" placeholder="Phone Number" required>
+
+<input type="text" id="qualification" placeholder="Qualification">
+
+<input type="text" id="experience" placeholder="Experience">
+
+<input type="text" id="skills" placeholder="Skills">
+
+<textarea id="coverLetter" placeholder="Cover Letter"></textarea>
+
+<button type="submit">Apply Now</button>
+
+</form>
+
+<p id="message"></p>
+
+<script>
+
+document.getElementById("jobForm").addEventListener("submit", async function(e){
+
+e.preventDefault();
+
+const data = {
+fullName: document.getElementById("fullName").value,
+email: document.getElementById("email").value,
+phoneNumber: document.getElementById("phoneNumber").value,
+qualification: document.getElementById("qualification").value,
+experience: document.getElementById("experience").value,
+skills: document.getElementById("skills").value,
+coverLetter: document.getElementById("coverLetter").value
+};
+
+try {
+
+const response = await fetch(
+"https://3znlfjrqve.execute-api.ap-south-1.amazonaws.com/prod/apply",
+{
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify(data)
+}
+);
+
+const result = await response.json();
+
+console.log(result);
+
+let message = "";
+
+if(result.body){
+const bodyData = JSON.parse(result.body);
+message = bodyData.message;
+}
+else{
+message = result.message;
+}
+
+document.getElementById("message").innerHTML = message;
+
+}
+catch(error){
+
+console.error(error);
+
+document.getElementById("message").innerHTML =
+"Error submitting application";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
